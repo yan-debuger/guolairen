@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>过来人 · 纠结的时候，问问走过这条路的人</title>
+<meta name="description" content="输入你正在纠结的选择，从知乎上找到真正走过每条路的人，看他们后来怎么样了。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<style>
+:root{
+  --bg:#f5f4f0; --card:#fff; --ink:#1d1d1f; --ink2:#55565b; --ink3:#8a8b91; --line:#e7e5df;
+  --blue:#1772f6; --blue-soft:#eaf2ff; --good:#1f9d63; --good-soft:#e9f7f0; --bad:#d9572b; --bad-soft:#fdf0ea;
+  --radius:16px; --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:2px}
+.brand small{font-family:inherit;font-size:12px;color:var(--ink3);letter-spacing:0;margin-left:8px;font-weight:400}
+.pill{font-size:12px;color:var(--ink3);border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:#fff}
+.hero{padding:56px 0 28px;text-align:center}
+.hero h1{font-family:var(--serif);font-size:54px;line-height:1.15;margin:0 0 14px;letter-spacing:6px}
+.hero p{color:var(--ink2);margin:0 auto;max-width:560px;font-size:17px}
+.ask{margin:34px auto 0;max-width:680px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 8px 8px 20px;display:flex;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.05)}
+.ask input{flex:1;border:0;outline:0;font-size:17px;background:transparent;color:var(--ink);min-width:0}
+.ask button{border:0;background:var(--ink);color:#fff;font-size:16px;font-weight:600;border-radius:14px;padding:12px 22px;cursor:pointer;white-space:nowrap}
+.ask button:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 0;max-width:720px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-size:14px;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--ink3);color:var(--ink)}
+.chip.hot{border-color:#f3c8b5;background:#fff7f3}
+.chip.ready::after{content:"秒看";font-size:11px;color:var(--good);margin-left:6px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:34px auto 0;text-align:left}
+.how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--ink2)}
+.how b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+@media (max-width:600px){.how{grid-template-columns:1fr;gap:8px}}
+.chiplabel{width:100%;text-align:center;font-size:12px;color:var(--ink3);margin-top:6px}
+.who-box{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+.who-box img{width:26px;height:26px;border-radius:50%}
+.loginbtn{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer}
+.preview{margin:6px 0 4px 22px;font-size:13px;color:var(--ink2)}
+.preview div{padding:3px 0;animation:fadein .4s both}
+.preview b{color:var(--ink3);font-weight:400;margin-left:6px}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.progress{max-width:680px;margin:34px auto 0;display:none}
+.step{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--ink3);font-size:15px}
+.step .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.step.active{color:var(--ink)} .step.active .dot{background:var(--blue);animation:pulse 1s infinite}
+.step.done{color:var(--ink2)} .step.done .dot{background:var(--good)}
+@keyframes pulse{50%{opacity:.3}}
+.qlist{font-size:13px;color:var(--ink3);margin-left:22px}
+.err{max-width:680px;margin:24px auto;background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:12px 16px;display:none}
+#result{display:none;padding:18px 0 40px}
+.qhead{text-align:center;margin:10px 0 8px;color:var(--ink3);font-size:14px}
+.qtitle{text-align:center;font-family:var(--serif);font-size:30px;margin:0 0 6px;line-height:1.35}
+.stats{text-align:center;color:var(--ink3);font-size:14px;margin-bottom:22px}
+.verdict{background:var(--ink);color:#fff;border-radius:var(--radius);padding:26px 28px;font-family:var(--serif);font-size:24px;line-height:1.5;text-align:center;margin-bottom:22px}
+.verdict small{display:block;font-family:-apple-system,"PingFang SC",sans-serif;font-size:12px;letter-spacing:2px;color:#a9abb3;margin-bottom:8px}
+.curve{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 22px;padding:24px clamp(14px,3vw,28px)}
+.curve h3{font-family:var(--serif);font-size:clamp(21px,3vw,25px);line-height:1.45;margin:0}
+.curve-meta,.curve-caption{font-size:13px;color:var(--ink2);margin:6px 0 0}
+.curve-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:15px 0 5px;font-size:14px;font-weight:600}
+.curve-key span{display:inline-flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+.curve-key i{width:20px;height:3px;background:var(--series);display:inline-grid;place-content:center;flex:none}
+.curve-key i::after{content:"";width:8px;height:8px;background:var(--series);border-radius:50%}
+.curve-plot svg{width:100%;height:auto;display:block;overflow:visible}
+.curve-point{cursor:pointer;outline:none}
+.curve-point:hover .marker,.curve-point:focus-visible .marker{stroke:var(--ink);stroke-width:2}
+.curve-reading{font-size:15px;color:var(--ink);background:#f6f5f1;border-radius:10px;padding:12px 14px;margin:14px 0 0}
+.curve-reading strong{margin-right:.6em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.card h3{margin:0 0 12px;font-size:20px;font-family:var(--serif)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:1px;margin:12px 0 6px}
+.lbl.g{color:var(--good)} .lbl.b{color:var(--bad)}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:7px 10px;border-radius:10px;margin-bottom:6px;font-size:15px}
+.card li.g{background:var(--good-soft)} .card li.b{background:var(--bad-soft)}
+.fits{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink2)}
+.fits b{color:var(--ink)}
+sup.s{font-size:11px;margin-left:2px;cursor:pointer;color:var(--blue);font-weight:600}
+.sec{margin:26px 0 12px;font-family:var(--serif);font-size:22px}
+.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.factor b{display:block;font-size:17px;margin-bottom:4px}
+.factor span{font-size:14px;color:var(--ink2)}
+.voices{display:grid;gap:12px}
+.voice{background:#fff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:14px 18px}
+.voice q{font-family:var(--serif);font-size:18px;quotes:"「" "」"}
+.voice .who{display:block;font-size:13px;color:var(--ink3);margin-top:6px}
+.askme{padding-left:44px}.askme li{margin-bottom:8px;font-size:16px}
+.blind{background:#fff8e6;border:1px solid #f3e2b3;border-radius:var(--radius);padding:16px 20px;font-size:15px}
+.sources{font-size:14px}
+.src{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.src .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;display:grid;place-items:center}
+.src .t{font-weight:600}
+.src .m{color:var(--ink3);font-size:12px}
+.src.hl{background:var(--blue-soft);border-radius:8px}
+.sources.fold .src:nth-child(n+7){display:none}
+.more{display:block;margin:10px auto 0;border:0;background:none;color:var(--blue);font-size:14px;cursor:pointer}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 8px}
+.btn{border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff}
+.note{font-size:12px;color:var(--ink3);text-align:center;margin-top:8px}
+.mock{background:#fff3cd;color:#8a6500;border-radius:10px;padding:8px 12px;font-size:13px;text-align:center;margin-bottom:14px}
+footer{color:var(--ink3);font-size:12px;text-align:center;padding:30px 0 40px;line-height:1.8}
+#tip{position:fixed;z-index:9;max-width:320px;background:var(--ink);color:#fff;font-size:13px;border-radius:10px;padding:10px 12px;display:none;pointer-events:none}
+#cardModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
+#cardModal .box{background:#fff;border-radius:16px;padding:16px;max-width:440px;width:100%;text-align:center}
+#cardModal img{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 152px);margin:auto;border-radius:10px;border:1px solid var(--line)}
+@media (max-width:600px){.brand small,#modePill{display:none}.loginbtn{white-space:nowrap}.hero h1{font-size:40px}.hero{padding-top:30px}.qtitle{font-size:24px}.verdict{font-size:20px;padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">过来人<small>知乎黑客松 S3 · AI × 知识与探索</small></div>
+    <div class="who-box"><span class="pill" id="modePill">基于知乎真实回答</span><span id="who"></span></div>
+  </header>
+
+  <section class="hero" id="hero">
+    <h1>过来人</h1>
+    <p>纠结的时候，问问走过这条路的人。<br>输入你的选择题，我们在知乎上找到真正做过每个选择的人，看看他们后来怎么样了。</p>
+    <form class="ask" id="askForm">
+      <input id="q" maxlength="120" placeholder="例如：毕业去大厂还是考公？" autocomplete="off">
+      <button id="go" type="submit">问过来人</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="how">
+      <div><b>① 拆开你的纠结</b>把选择题拆成 2–3 个选项，每个选项单独去找人</div>
+      <div><b>② 只找亲历者</b>用知乎搜索找“做过这个选择”的真实回答，按赞同排序</div>
+      <div><b>③ 有据可查</b>归纳值得 / 后悔 / 后悔曲线，每条结论都标来源，点开就是原回答</div>
+    </div>
+  </section>
+
+  <section class="progress" id="progress">
+    <div class="step" data-s="plan"><span class="dot"></span><span>理解你的纠结，拆出选项</span></div>
+    <div class="qlist" id="qlist"></div>
+    <div class="step" data-s="search"><span class="dot"></span><span>在知乎上寻找走过每条路的人</span></div>
+    <div class="preview" id="preview"></div>
+    <div class="step" data-s="synth"><span class="dot"></span><span id="synthText">读完他们的回答，整理成经验</span></div>
+  </section>
+  <div class="err" id="err"></div>
+
+  <section id="result"></section>
+
+  <footer>
+    内容来自知乎社区公开回答（知乎开放平台搜索），由大模型只依据这些回答归纳，每条结论都可点击溯源到原回答。<br>
+    过来人的经验是参考，不是答案 —— 最后的选择，属于你。
+  </footer>
+</div>
+<div id="tip"></div>
+<div id="cardModal"><div class="box"><img id="cardImg" alt="分享卡片"><div class="actions" style="margin:12px 0 0"><a class="btn primary" id="cardDl" download="过来人.png">保存图片</a><button class="btn" id="cardClose">关闭</button></div><div class="note">手机上可长按图片保存</div></div></div>
+
+<script>
+const EXAMPLES = ['毕业去大厂还是考公？','要不要辞职去读研？','留在一线城市还是回老家？','出国读研去英国还是香港？','30岁转行做程序员还来得及吗？','要不要为了对象换城市？'];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let current = null;
+
+function chipsHTML(list, cls) { return list.map((e) => `<button class="chip ${cls || ''}" type="button">${esc(e)}</button>`).join(''); }
+$('#chips').innerHTML = chipsHTML(EXAMPLES);
+if (innerWidth < 600) $('#q').placeholder = '例如：大厂还是考公？';
+fetch('/api/home').then((r) => r.json()).then((h) => {
+  const ready = (h.examples || []).map((e) => e.question);
+  const rest = EXAMPLES.filter((e) => !ready.includes(e));
+  let html = chipsHTML(ready, 'ready') + chipsHTML(rest).replace(/^/, '');
+  if (h.hot && h.hot.length) html += '<div class="chiplabel">🔥 知乎热榜上，大家正在纠结</div>' + chipsHTML(h.hot.map((x) => x.title), 'hot');
+  $('#chips').innerHTML = html;
+}).catch(() => {});
+fetch('/api/me').then((r) => r.json()).then((m) => {
+  if (!m.oauth) return;
+  $('#who').innerHTML = m.user
+    ? `${m.user.avatar ? `<img src="${esc(m.user.avatar)}" alt="">` : ''}<span>${esc(m.user.name)}</span> <a href="/auth/logout" style="font-size:12px;color:var(--ink3)">退出</a>`
+    : '<a class="loginbtn" href="/auth/login">知乎登录</a>';
+}).catch(() => {});
+if (/login=fail/.test(location.search)) setTimeout(() => toast('知乎登录没有成功，可以稍后再试'), 300);
+if (/login=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+$('#chips').addEventListener('click', (e) => { if (e.target.classList.contains('chip')) { $('#q').value = e.target.textContent; run(); } });
+$('#askForm').addEventListener('submit', (e) => { e.preventDefault(); run(); });
+
+fetch('/api/health').then((r) => r.json()).then((h) => { if (h.showcase) $('#modePill').textContent = '在线展示版 · 真实示例'; else if (h.mock) $('#modePill').textContent = '演示模式'; }).catch(() => {});
+
+function setStep(name, state) {
+  const el = document.querySelector(`.step[data-s="${name}"]`);
+  if (el) el.className = 'step ' + state;
+}
+
+async function run() {
+  const q = $('#q').value.trim();
+  if (q.length < 4) { showErr('把你的纠结说具体一点吧'); return; }
+  $('#go').disabled = true; $('#err').style.display = 'none'; $('#result').style.display = 'none';
+  $('#progress').style.display = 'block'; $('#qlist').textContent = ''; $('#preview').innerHTML = '';
+  ['plan','search','synth'].forEach((s) => setStep(s, ''));
+  $('#synthText').textContent = '读完他们的回答，整理成经验';
+  try {
+    const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) });
+    if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || '请求失败'); }
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (line) handle(JSON.parse(line));
+      }
+    }
+  } catch (e) { showErr(e.message); }
+  $('#go').disabled = false;
+}
+
+function handle(ev) {
+  if (ev.stage === 'plan') setStep('plan', 'active');
+  if (ev.stage === 'plan_done') { setStep('plan', 'done'); $('#qlist').textContent = '选项：' + ev.options.join(' / ') + '　｜　搜索：' + ev.queries.join('、'); }
+  if (ev.stage === 'search') { setStep('plan', 'done'); setStep('search', 'active'); }
+  if (ev.stage === 'search_done') {
+    setStep('search', 'done');
+    $('#preview').innerHTML = `<div>找到 ${ev.count} 条过来人回答，累计 ${ev.votes} 赞同，例如：</div>` + (ev.preview || []).map((p, i) => `<div style="animation-delay:${i * 0.15}s">· ${esc(p.title)}<b>${esc(p.author)} · ${p.votes} 赞</b></div>`).join('');
+  }
+  if (ev.stage === 'synth') { setStep('plan', 'done'); setStep('search', 'done'); setStep('synth', 'active'); if (ev.message) $('#synthText').textContent = ev.message; }
+  if (ev.stage === 'error') throw new Error(ev.error);
+  if (ev.stage === 'done') { setStep('synth', 'done'); render(ev.data); setTimeout(() => { $('#progress').style.display = 'none'; }, 300); }
+}
+
+function showErr(m) { $('#err').textContent = m; $('#err').style.display = 'block'; $('#progress').style.display = 'none'; }
+
+function sup(src) { return (src || []).map((n) => `<sup class="s" data-n="${n}">[${n}]</sup>`).join(''); }
+
+const periods = ['0–1 年', '1–3 年', '3–5 年', '5–10 年', '10 年以上'];
+const curveColors = ['#176a97', '#aa4930', '#6e5299'];
+const sparseCurve = '过来人很少提到时间，暂时画不出曲线';
+const showScore = (v) => (v > 0 ? '+' : '') + Number(v.toFixed(2));
+
+function buildCurve(d) {
+  const entries = new Map();
+  for (const t of d.result.timeline || []) {
+    if (t && Number.isFinite(t.years) && t.years >= 0 && Number.isFinite(t.feeling) && Math.abs(t.feeling) <= 2) {
+      if (!entries.has(String(t.src))) entries.set(String(t.src), t);
+    }
+  }
+  const names = new Set(d.result.options.map(o => o.name));
+  const byName = new Map([...names].map(name => [name, periods.map(() => [])]));
+  let total = 0;
+  for (const source of d.sources) {
+    const t = entries.get(String(source.id));
+    if (!t) continue;
+    const name = names.has(t.option) ? t.option : (source.option || t.option);
+    if (!name) continue;
+    if (!byName.has(name)) byName.set(name, periods.map(() => []));
+    const bounds = [1, 3, 5, 10, Infinity];
+    byName.get(name)[bounds.findIndex(end => t.years < end)].push({source, feeling:t.feeling});
+    total++;
+  }
+  const series = [...byName].map(([name, bins], i) => ({
+    name, color:curveColors[i] || `hsl(${(i * 137) % 360}, 52%, 36%)`,
+    points:bins.map((samples, index) => samples.length ? {
+      index, samples, mean:samples.reduce((sum, s) => sum + s.feeling, 0) / samples.length
+    } : null)
+  }));
+  return {total, series};
+}
+
+function curveReading({name, points}) {
+  const observed = points.filter(Boolean);
+  const label = name + '：';
+  if (!observed.length) return label + '还没人提到做这个选择多久了';
+  const first = observed[0], last = observed[observed.length - 1];
+  const when = p => periods[p.index];
+  const feeling = p => p.mean >= 0.5 ? '挺满意' : p.mean <= -0.5 ? '有些后悔' : '说不上特别满意或后悔';
+  if (observed.length === 1) return label + `只有做了 ${when(first)} 的人提到感受，总的来说${feeling(first)}`;
+  const peak = observed.reduce((a, b) => a.mean >= b.mean ? a : b);
+  const low = observed.reduce((a, b) => a.mean <= b.mean ? a : b);
+  if (peak.mean - low.mean < 0.5) return label + `从 ${when(first)}到 ${when(last)}，大家的感受差不多`;
+  if (observed.every((p, i) => !i || p.mean >= observed[i-1].mean))
+    return label + `从 ${when(first)}到 ${when(last)}，做这个选择越久的人${last.mean < 0.5 ? '越少后悔' : '越满意'}`;
+  if (observed.every((p, i) => !i || p.mean <= observed[i-1].mean))
+    return label + `${when(first)}时${feeling(first)}，到了 ${when(last)}，${first.mean <= -0.5 ? '后悔的感觉更重了' : last.mean <= -0.5 ? '开始觉得后悔了' : '满意劲儿淡了些'}`;
+  const best = `${when(peak)}的人${peak.mean >= 0.5 ? '最满意' : '最少后悔'}`;
+  const worst = `${when(low)}的人${low.mean <= -0.5 ? '最后悔' : '最不满意'}`;
+  return label + (peak.index < low.index ? best + '，' + worst : worst + '，' + best);
+}
+
+function curveSection(curve, mock) {
+  const heading = '<h3 id="curve-title">后悔曲线：做了这个选择 N 年后，过来人怎么看</h3>';
+  const legend = curve.series.map(s => `<span><i aria-hidden="true" style="--series:${s.color}"></i>${esc(s.name)}</span>`).join('');
+  const body = curve.total < 4 ? `<p class="curve-meta">${sparseCurve}</p>` : `
+    <p class="curve-meta">${mock ? '演示数据 · ' : ''}${curve.total} 条回答提到了年数，按区间计算平均感受。</p>
+    <div class="curve-key">${legend}</div>
+    <div class="curve-plot"></div>
+    <p class="curve-caption">点内数字是回答数，点击可看来源。空白区间表示暂无回答。</p>
+    <p class="curve-reading"><strong>从回答看</strong>${esc(curve.series.map(curveReading).join('；'))}。</p>`;
+  return `<section class="curve" aria-labelledby="curve-title">${heading}${body}</section>`;
+}
+
+// 同一区间内给相近的点留出横向间距，纵向位置始终对应真实均分。
+function curveLayout(curve, left, right, top, bottom) {
+  const step = (right - left) / periods.length;
+  const x = i => left + (i + 0.5) * step;
+  const y = score => top + (2 - score) * (bottom - top) / 4;
+  const rows = curve.series.map(s => s.points.map(p => p && ({
+    ...p, x:x(p.index), y:y(p.mean), radius:Math.min(15, 7 + 2.5 * Math.sqrt(p.samples.length))
+  })));
+  for (let i = 0; i < periods.length; i++) {
+    const column = rows.map(row => row[i]).filter(Boolean).sort((a,b) => a.y - b.y);
+    let start = 0;
+    while (start < column.length) {
+      let end = start + 1;
+      while (end < column.length && column[end].y - column[end - 1].y < column[end].radius + column[end - 1].radius + 3) end++;
+      const group = column.slice(start, end);
+      const spacing = Math.min(32, step / group.length);
+      group.forEach((p, j) => {
+        p.x += (j - (group.length - 1) / 2) * spacing;
+        p.radius = Math.min(p.radius, spacing / 2 - 0.5);
+      });
+      start = end;
+    }
+  }
+  return {rows, x, y};
+}
+
+function curveSvg(curve, width) {
+  const height = width < 480 ? 238 : 264;
+  const left = 31, right = width - 2;
+  const {rows, x, y} = curveLayout(curve, left, right, 45, height - 56);
+  const grid = [2, 1, 0, -1, -2].map(score => `
+    <line x1="${left}" y1="${y(score)}" x2="${right}" y2="${y(score)}" stroke="${score ? '#e1e4e3' : '#89918f'}" ${score ? '' : 'stroke-dasharray="4 4"'}/>
+    <text x="${left-8}" y="${y(score)+4}" text-anchor="end">${showScore(score)}</text>`).join('');
+  let lines = '', dots = '';
+  rows.forEach((row, s) => {
+    row.forEach((p, i) => {
+      if (!p) return;
+      const prev = row[i-1], {color,name} = curve.series[s];
+      if (prev) lines += `<line x1="${prev.x}" y1="${prev.y}" x2="${p.x}" y2="${p.y}" stroke="${color}" stroke-width="2.5"/>`;
+      const count = p.samples.length;
+      dots += `<g class="curve-point" data-series="${s}" data-bin="${i}" tabindex="0" role="button" aria-label="${esc(name)}，${periods[i]}，${count} 条回答，平均 ${showScore(p.mean)} 分，查看来源" transform="translate(${p.x} ${p.y})">
+        <circle r="${Math.max(p.radius+2,13)}" fill="transparent"/><circle class="marker" r="${p.radius}" fill="${color}" stroke="white" stroke-width="1.5"/>
+        <text text-anchor="middle" dy=".35em" fill="white" font-size="11.5" font-weight="650">${count}</text></g>`;
+    });
+  });
+  return `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="各选项在五个时间区间的平均感受" font-size="12" fill="#535958">
+    <text x="0" y="19">平均感受（−2 很后悔，+2 很满意）</text>
+    ${grid}${lines}${dots}
+    ${periods.map((label,i) => `<text text-anchor="middle" x="${x(i)}" y="${height-27}">${label}</text>`).join('')}
+    <text text-anchor="middle" x="${(left+right)/2}" y="${height-4}">做出选择后的年数</text></svg>`;
+}
+
+let chartObserver;
+function mountCurve(plot, curve) {
+  let lastWidth;
+  function draw() {
+    const width = plot.clientWidth;
+    if (!width || width === lastWidth) return;
+    lastWidth = width;
+    plot.innerHTML = curveSvg(curve, width);
+    plot.querySelectorAll('.curve-point').forEach(dot => {
+      const group = curve.series[dot.dataset.series], p = group.points[dot.dataset.bin];
+      const show = () => {
+        const nearest = [...p.samples].sort((a,b) => Math.abs(a.feeling-p.mean) - Math.abs(b.feeling-p.mean));
+        const titles = nearest.slice(0,2).map(s => `《${esc(s.source.title || '知乎回答')}》`).join('<br>');
+        const box = dot.getBoundingClientRect();
+        showTip(`<b>${esc(group.name)} · ${periods[p.index]}</b><br>${p.samples.length} 条回答 · 平均 ${showScore(p.mean)} 分<br>${titles}`, box.right, box.bottom);
+      };
+      dot.addEventListener('mouseenter', show);
+      dot.addEventListener('focus', show);
+      dot.addEventListener('mouseleave', hideTip);
+      dot.addEventListener('blur', hideTip);
+      const activate = () => revealSource(p.samples[0].source.id);
+      dot.addEventListener('click', activate);
+      dot.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+        if (e.key === 'Escape') hideTip();
+      });
+    });
+  }
+  draw();
+  chartObserver = new ResizeObserver(draw);
+  chartObserver.observe(plot);
+}
+
+function showTip(html, x, y) {
+  const t = $('#tip');
+  t.innerHTML = html;
+  t.style.transform = '';
+  t.style.display = 'block';
+  t.style.left = Math.max(8, Math.min(x + 10, innerWidth - t.offsetWidth - 8)) + 'px';
+  t.style.top = (y + 12 + t.offsetHeight <= innerHeight ? y + 12 : Math.max(8,y - t.offsetHeight - 25)) + 'px';
+}
+function hideTip() { $('#tip').style.display = 'none'; }
+function revealSource(id) {
+  hideTip();
+  $('#srcList').classList.remove('fold');
+  $('#moreSrc')?.remove();
+  const target = document.getElementById('src-' + id);
+  if (!target) return;
+  target.scrollIntoView({behavior:'smooth', block:'center'});
+  target.classList.add('hl');
+  setTimeout(() => target.classList.remove('hl'), 1600);
+}
+
+function render(d) {
+  chartObserver?.disconnect();
+  hideTip();
+  const curve = buildCurve(d);
+  current = d;
+  const r = d.result; const srcMap = Object.fromEntries((d.sources || []).map((s) => [s.id, s]));
+  const fmtVotes = (v) => v >= 10000 ? (v / 10000).toFixed(1) + '万' : v;
+  const html = `
+    ${d.mock ? '<div class="mock">演示模式：以下为示例数据，并非真实知乎内容。配置 Access Secret 后显示真实过来人经验。</div>' : ''}
+    <div class="qhead">你的纠结</div>
+    <h2 class="qtitle">${esc(d.question)}</h2>
+    <div class="stats">参考了 ${d.stats.answers} 条知乎过来人回答 · 累计 ${fmtVotes(d.stats.votes)} 赞同</div>
+    <div class="verdict"><small>过来人的共识</small>${esc(r.verdict)}</div>
+    ${curveSection(curve, d.mock)}
+    <div class="cols">${r.options.map((o) => `
+      <div class="card"><h3>${esc(o.name)}</h3>
+        <div class="lbl g">走过的人说值得</div><ul>${o.good.map((x) => `<li class="g">${esc(x.point)}${sup(x.src)}</li>`).join('')}</ul>
+        <div class="lbl b">走过的人后悔 / 踩坑</div><ul>${o.regret.map((x) => `<li class="b">${esc(x.point)}${sup(x.src)}</li>`).join('')}</ul>
+        ${o.fits ? `<div class="fits"><b>更适合：</b>${esc(o.fits)}</div>` : ''}
+      </div>`).join('')}</div>
+    ${r.factors.length ? `<div class="sec">真正决定结果的是</div><div class="factors">${r.factors.map((f) => `<div class="card factor"><b>${esc(f.factor)}${sup(f.src)}</b><span>${esc(f.explain)}</span></div>`).join('')}</div>` : ''}
+    ${r.voices.length ? `<div class="sec">过来人原话</div><div class="voices">${r.voices.map((v) => { const s = srcMap[v.src] || {}; return `<div class="voice"><q>${esc(v.quote)}</q><span class="who">—— ${esc(s.author || '知乎用户')}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">看原回答 ↗</a>` : ''}</span></div>`; }).join('')}</div>` : ''}
+    ${r.ask_yourself.length ? `<div class="sec">做决定前，先问自己</div><ol class="card askme">${r.ask_yourself.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}
+    ${r.blind_spot ? `<div class="sec">容易忽略的一点</div><div class="blind">💡 ${esc(r.blind_spot)}</div>` : ''}
+    <div class="actions">
+      <button class="btn primary" id="shareCard">生成分享卡片</button>
+      <button class="btn" id="shareLink">复制结果链接</button>
+      <button class="btn" id="again">再问一个</button>
+    </div>
+    <div class="sec">来源（${d.sources.length}）</div>
+    <div class="sources${d.sources.length > 6 ? ' fold' : ''}" id="srcList">${d.sources.map((s) => `<div class="src" id="src-${s.id}"><span class="n">${s.id}</span><div><a class="t" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || '知乎回答')}</a><div class="m">${esc(s.author)} · ${s.votes} 赞同 · 关于「${esc(s.option)}」</div></div></div>`).join('')}</div>${d.sources.length > 6 ? `<button class="more" id="moreSrc">展开全部 ${d.sources.length} 条来源</button>` : ''}`;
+  const el = $('#result'); el.innerHTML = html; el.style.display = 'block';
+  if (curve.total >= 4) mountCurve(el.querySelector('.curve-plot'), curve);
+  el.querySelectorAll('sup.s').forEach((s) => {
+    const src = srcMap[s.dataset.n];
+    s.addEventListener('mouseenter', e => { if (src) showTip(`<b>${esc(src.title)}</b><br>${esc(src.text || '')}<br>${esc(src.author)} · ${src.votes} 赞同`, e.clientX, e.clientY); });
+    s.addEventListener('mouseleave', hideTip);
+    s.addEventListener('click', () => revealSource(s.dataset.n));
+  });
+  if ($('#moreSrc')) $('#moreSrc').onclick = () => { $('#srcList').classList.remove('fold'); $('#moreSrc').remove(); };
+  $('#shareCard').onclick = () => makeCard(d, curve);
+  $('#shareLink').onclick = () => copyLink(d);
+  $('#again').onclick = () => { $('#q').value = ''; $('#result').style.display = 'none'; scrollTo({ top: 0, behavior: 'smooth' }); $('#q').focus(); };
+  if (!location.hash.startsWith('#r=')) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+}
+
+// ---------- 分享链接：结果压缩进 URL，无需数据库 ----------
+async function pack(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  const cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  const buf = new Uint8Array(await new Response(cs).arrayBuffer());
+  let bin = ''; buf.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function unpack(str) {
+  const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return JSON.parse(await new Response(ds).text());
+}
+async function copyLink(d) {
+  const slim = { ...d, sources: d.sources.map(({ text, ...s }) => s) };
+  const url = location.origin + location.pathname + '#r=' + await pack(slim);
+  try { await navigator.clipboard.writeText(url); toast('链接已复制，发给同样纠结的朋友吧'); }
+  catch (_) { prompt('复制这个链接：', url); }
+}
+function toast(m) { const t = $('#tip'); t.textContent = m; t.style.display = 'block'; t.style.left = '50%'; t.style.top = '20px'; t.style.transform = 'translateX(-50%)'; setTimeout(() => { t.style.display = 'none'; t.style.transform = ''; }, 2200); }
+(async () => {
+  if (location.hash.startsWith('#r=')) {
+    try { const d = await unpack(location.hash.slice(3)); d.sources.forEach((s) => { s.text = s.text || ''; }); $('#q').value = d.question; render(d); } catch (e) { console.warn(e); }
+  }
+})();
+
+// ---------- 分享卡片（Canvas 绘制，无第三方库） ----------
+function wrap(ctx, text, maxW) {
+  const lines = []; let line = '';
+  for (const ch of String(text)) { if (ctx.measureText(line + ch).width > maxW && line) { lines.push(line); line = ch; } else line += ch; }
+  if (line) lines.push(line); return lines;
+}
+function drawCardCurve(ctx, curve, left, top, width, sans) {
+  ctx.save();
+  ctx.translate(left, top);
+  ctx.fillStyle = '#1d1d1f';
+  ctx.font = `bold 32px ${sans}`;
+  ctx.fillText('后悔曲线', 0, 33);
+  const plotted = curve.series.filter(s => s.points.some(Boolean));
+  const slot = width / plotted.length;
+  ctx.font = `24px ${sans}`;
+  plotted.forEach((s, i) => {
+    ctx.fillStyle = s.color;
+    ctx.fillRect(i * slot, 59, 25, 5);
+    ctx.fillStyle = '#333';
+    ctx.fillText(s.name, i * slot + 35, 70, slot - 44);
+  });
+  const axisLeft = 64;
+  const {rows, x, y} = curveLayout(curve, axisLeft, width, 100, 270);
+  ctx.font = `22px ${sans}`;
+  ctx.fillStyle = '#535958';
+  ctx.fillText('满意', 0, y(2) + 7);
+  ctx.fillText('后悔', 0, y(-2) + 7);
+  ctx.fillText('0', 0, y(0) + 7);
+  ctx.strokeStyle = '#89918f';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 6]);
+  ctx.beginPath(); ctx.moveTo(axisLeft, y(0)); ctx.lineTo(width, y(0)); ctx.stroke();
+  ctx.setLineDash([]);
+  rows.forEach((row, s) => {
+    ctx.strokeStyle = ctx.fillStyle = curve.series[s].color;
+    ctx.lineWidth = 4;
+    row.forEach((p, i) => {
+      if (!p) return;
+      const prev = row[i-1];
+      if (prev) {
+        ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+    });
+  });
+  ctx.fillStyle = '#535958';
+  ctx.textAlign = 'center';
+  periods.forEach((period, i) => ctx.fillText(period, x(i), 311));
+  ctx.restore();
+}
+function makeCard(d, curve) {
+  const W = 1080, P = 80, r = d.result;
+  const curveHeight = curve && curve.total >= 4 ? 330 : 0;
+  const c = document.createElement('canvas'); c.width = W; c.height = 2400 + curveHeight; const ctx = c.getContext('2d');
+  const serif = '"Songti SC","STSong","Noto Serif SC",serif', sans = '-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillStyle = '#f5f4f0'; ctx.fillRect(0, 0, W, c.height);
+  let y = 110;
+  ctx.fillStyle = '#8a8b91'; ctx.font = `30px ${sans}`; ctx.fillText('我问了知乎上的过来人：', P, y); y += 70;
+  ctx.fillStyle = '#1d1d1f'; ctx.font = `bold 60px ${serif}`;
+  wrap(ctx, d.question, W - 2 * P).forEach((l) => { ctx.fillText(l, P, y); y += 80; });
+  y += 20;
+  ctx.font = `bold 44px ${serif}`; const vl = wrap(ctx, r.verdict, W - 2 * P - 80);
+  const vh = vl.length * 64 + 110; ctx.fillStyle = '#1d1d1f'; roundRect(ctx, P, y, W - 2 * P, vh, 28); ctx.fill();
+  ctx.fillStyle = '#a9abb3'; ctx.font = `26px ${sans}`; ctx.fillText('过 来 人 的 共 识', P + 40, y + 56);
+  ctx.fillStyle = '#fff'; ctx.font = `bold 44px ${serif}`; vl.forEach((l, i) => ctx.fillText(l, P + 40, y + 120 + i * 64));
+  y += vh;
+  if (curveHeight) {
+    drawCardCurve(ctx, curve, P, y + 24, W - 2 * P, sans);
+    y += curveHeight;
+  }
+  y += 100;
+  for (const o of r.options.slice(0, 3)) {
+    ctx.fillStyle = '#1d1d1f'; ctx.font = `bold 44px ${serif}`; ctx.fillText(o.name, P, y); y += 60;
+    ctx.font = `32px ${sans}`;
+    for (const g of o.good.slice(0, 2)) { ctx.fillStyle = '#1f9d63'; ctx.fillText('＋', P, y); ctx.fillStyle = '#333'; wrap(ctx, g.point, W - 2 * P - 50).forEach((l) => { ctx.fillText(l, P + 50, y); y += 46; }); }
+    for (const b of o.regret.slice(0, 2)) { ctx.fillStyle = '#d9572b'; ctx.fillText('－', P, y); ctx.fillStyle = '#333'; wrap(ctx, b.point, W - 2 * P - 50).forEach((l) => { ctx.fillText(l, P + 50, y); y += 46; }); }
+    y += 34;
+  }
+  const v = r.voices[0];
+  if (v) {
+    ctx.font = `36px ${serif}`;
+    const ql = wrap(ctx, '「' + v.quote + '」', W - 2 * P - 40); ctx.fillStyle = '#1772f6'; ctx.fillRect(P, y - 40, 8, ql.length * 54); ctx.fillStyle = '#1d1d1f';
+    ql.forEach((l) => { ctx.fillText(l, P + 30, y); y += 54; }); y += 30;
+  }
+  y += 20; ctx.strokeStyle = '#d9d6ce'; ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); y += 60;
+  ctx.fillStyle = '#1d1d1f'; ctx.font = `bold 40px ${serif}`; ctx.fillText('过来人', P, y);
+  ctx.fillStyle = '#8a8b91'; ctx.font = `26px ${sans}`; ctx.fillText(d.mock ? '演示数据 · 并非真实知乎内容' : `基于 ${d.stats.answers} 条知乎真实回答 · 纠结的时候，问问走过这条路的人`, P, y + 44);
+  y += 90;
+  const out = document.createElement('canvas'); out.width = W; out.height = y; out.getContext('2d').drawImage(c, 0, 0);
+  const url = out.toDataURL('image/png'); $('#cardImg').src = url; $('#cardDl').href = url; $('#cardModal').style.display = 'flex';
+}
+function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+$('#cardClose').onclick = () => { $('#cardModal').style.display = 'none'; };
+$('#cardModal').onclick = (e) => { if (e.target.id === 'cardModal') $('#cardModal').style.display = 'none'; };
+</script>
+</body>
+</html>
