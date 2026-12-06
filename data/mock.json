@@ -1,0 +1,64 @@
+{
+  "topic": "大厂还是考公",
+  "mock": true,
+  "stats": { "answers": 6, "votes": 0 },
+  "result": {
+    "verdict": "演示数据：关键看你更怕“不确定”还是更怕“一眼望到头”",
+    "timeline": [
+      { "src": 1, "option": "去大厂", "years": 2, "feeling": 2 },
+      { "src": 2, "option": "去大厂", "years": 4, "feeling": 1 },
+      { "src": 3, "option": "去大厂", "years": 7, "feeling": -2 },
+      { "src": 4, "option": "考公", "years": 1.5, "feeling": -1 },
+      { "src": 5, "option": "考公", "years": 6, "feeling": 2 },
+      { "src": 6, "option": "考公", "years": 3.5, "feeling": 0 }
+    ],
+    "options": [
+      {
+        "name": "去大厂",
+        "good": [
+          { "point": "（演示）前几年成长快，简历含金量高", "src": [1] },
+          { "point": "（演示）收入起点高，跳槽选择多", "src": [2] }
+        ],
+        "regret": [
+          { "point": "（演示）35 岁焦虑来得比想象早", "src": [2] },
+          { "point": "（演示）加班多，身体先扛不住", "src": [3] }
+        ],
+        "fits": "（演示）想趁年轻攒能力和钱、能接受不稳定的人"
+      },
+      {
+        "name": "考公",
+        "good": [
+          { "point": "（演示）稳定，生活节奏可预期", "src": [4] },
+          { "point": "（演示）在家乡城市幸福感高", "src": [5] }
+        ],
+        "regret": [
+          { "point": "（演示）工资涨得慢，前几年很拮据", "src": [4] },
+          { "point": "（演示）想离开时发现技能难迁移", "src": [6] }
+        ],
+        "fits": "（演示）看重稳定和家庭、对城市有明确偏好的人"
+      }
+    ],
+    "factors": [
+      { "factor": "城市选择", "explain": "（演示）在哪个城市生活，往往比选哪份工作影响更大", "src": [5] },
+      { "factor": "风险承受力", "explain": "（演示）家里能不能兜底，决定了你能不能扛住大厂的不确定", "src": [2, 6] }
+    ],
+    "voices": [
+      { "quote": "（演示数据，非真实知乎内容）", "src": 1 },
+      { "quote": "（配置 Access Secret 后将显示真实过来人原话）", "src": 4 }
+    ],
+    "ask_yourself": [
+      "（演示）五年后你希望自己在哪个城市？",
+      "（演示）你能接受收入波动吗？",
+      "（演示）你现在最想要的是钱、成长，还是时间？"
+    ],
+    "blind_spot": "（演示）很多人只比较第一年，忽略了第五年的样子"
+  },
+  "sources": [
+    { "id": 1, "title": "（演示）进大厂两年，我第一次独立带项目", "url": "#demo", "votes": 0, "author": "演示", "option": "去大厂", "text": "演示数据" },
+    { "id": 2, "title": "（演示）第四年收入涨了，也开始担心下一份工作", "url": "#demo", "votes": 0, "author": "演示", "option": "去大厂", "text": "演示数据" },
+    { "id": 3, "title": "（演示）做了七年，为了能睡个好觉我离职了", "url": "#demo", "votes": 0, "author": "演示", "option": "去大厂", "text": "演示数据" },
+    { "id": 4, "title": "（演示）上岸一年半，每个月都要仔细算房租", "url": "#demo", "votes": 0, "author": "演示", "option": "考公", "text": "演示数据" },
+    { "id": 5, "title": "（演示）回县城六年，最庆幸的是能陪爸妈吃晚饭", "url": "#demo", "votes": 0, "author": "演示", "option": "考公", "text": "演示数据" },
+    { "id": 6, "title": "（演示）入职三年半，日子安稳，转岗却不容易", "url": "#demo", "votes": 0, "author": "演示", "option": "考公", "text": "演示数据" }
+  ]
+}
